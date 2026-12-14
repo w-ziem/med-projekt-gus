@@ -64,7 +64,18 @@ Krótkie wpisy do opisania w raporcie EDA albo do zapamiętania. Dopisujemy na b
   - dochody budżetu powiatu: usunąć, bo dla miast cecha „nie dotyczy”,
   - studenci: flaga „jest uczelnia”.
 
+## Zakresy i zmienność (2026-12-14, notebook sekcja 2)
+- Płace różnią się między powiatami mało: CV = 0,11, rozpiętość 6138-13 673 zł. Rozkład jest prawostronnie skośny (skośność 2,9, kurtoza 14).
+  - Logarytm zmniejsza skośność tylko do 2,0. Bez 2 najwyższych powiatów skośność spada do 1,8.
+  - Powyżej górnej granicy IQR (8834 zł) jest 25 powiatów, w tym 13 miast na prawach powiatu. Trzy typy: duże miasta, powiaty z jednym dużym zakładem (górnictwo, energetyka, rafineria), przedmieścia Warszawy i Wrocławia (pruszkowski, warszawski zachodni, grodziski, wrocławski).
+  - To prawdziwe wartości, nie błędy. Nie usuwamy ich.
+- Miasta na prawach powiatu: mediana płac 8202 zł wobec 7345 zł w powiatach ziemskich (+857 zł), ale zakresy się nakładają. Najwyższa płaca w kraju (lubiński) jest w powiecie ziemskim.
+- Cechy gospodarcze mają rozpiętość do 200× (gęstość), 150× (inwestycje), 130× (produkcja) i dużą skośność. Cechy demograficzne są prawie stałe (CV: % w wieku produkcyjnym 0,02, mediana wieku 0,04).
+- Reguła logarytmowania log(1 + x): brak wartości ujemnych, skośność > 1 i logarytm zmniejsza |skośność| co najmniej o połowę. Bez udziałów procentowych, studentów (flaga) i dochodów powiatu (usuwamy). Wychodzi 12 cech: bezrobotni na ofertę, podmioty, firmy 50+, kapitał zagraniczny, inwestycje, produkcja, gęstość, UE, mieszkania oddane, lekarze, noclegi, emisja.
+- `pct_miasto` = 100% w każdym z 66 miast na prawach powiatu i w żadnym powiecie ziemskim. Częściowo powtarza flagę `miasto_npp`.
+- Miasta na prawach powiatu różnią się prawie we wszystkim: mediana gęstości ok. 19× wyższa, lekarzy 3×, rolnictwo 1,1% wobec 11,6% pracujących. Po logarytmie gęstość ma dwa garby, a drugi tworzą miasta.
+
 ## Do sprawdzenia w EDA
 - Ile braków ma każda cecha w 2024 i w których powiatach.
-- Czy miasta na prawach powiatu są outlierami (Warszawa na pewno).
-- Rozkład zmiennej objaśnianej: czy jest skośny i czy logarytm pomaga.
+- ~~Czy miasta na prawach powiatu są outlierami~~ i ~~czy logarytm targetu pomaga~~: sprawdzone w sekcji 2.
+- Czy `pct_miasto` i `gestosc` dublują `miasto_npp` (sekcja 3).
