@@ -75,7 +75,20 @@ Krótkie wpisy do opisania w raporcie EDA albo do zapamiętania. Dopisujemy na b
 - `pct_miasto` = 100% w każdym z 66 miast na prawach powiatu i w żadnym powiecie ziemskim. Częściowo powtarza flagę `miasto_npp`.
 - Miasta na prawach powiatu różnią się prawie we wszystkim: mediana gęstości ok. 19× wyższa, lekarzy 3×, rolnictwo 1,1% wobec 11,6% pracujących. Po logarytmie gęstość ma dwa garby, a drugi tworzą miasta.
 
+## Zależności (2026-12-14, notebook sekcja 3)
+- Liczone na cechach po przekształceniach (12 logarytmów, flaga uczelni, bez dochodów powiatu). Korelacje Pearsona i Spearmana dla wszystkich powiatów i osobno dla ziemskich.
+- Najsilniej z płacą (Spearman): udział rolnictwa -0,57, log kapitału zagranicznego 0,56, % z wyższym 0,53, udział usług rynkowych 0,53, log inwestycji 0,51, log lekarzy 0,51.
+- Bez miast na prawach powiatu prawie wszystkie korelacje słabną. Najmniej tracą cechy gospodarcze: kapitał (0,47), inwestycje (0,41), produkcja (0,38). Saldo migracji rośnie z 0,13 do 0,25, bo najwyższe saldo mają przedmieścia (wrocławski, grodziski, legionowski, gdański...).
+- Logarytm płacy zmienia korelacje o ≤ 0,03.
+- **Paradoks przemysłu**: udział pracujących w przemyśle nie wiąże się z płacą (Spearman 0,00; wśród ziemskich 0,11). Kępiński ma najwyższy udział przemysłu w Polsce (47%) i drugą najniższą płacę. Produkcja sprzedana na mieszkańca działa lepiej (0,38 wśród ziemskich), ale też ma wyjątki (kępiński, wieruszowski).
+- **Geografia**: różnice między województwami istotne (Kruskal-Wallis, powiaty ziemskie, p = 2·10⁻¹¹), ale nie wschód-zachód. Najniżej: lubelskie, warmińsko-mazurskie, podkarpackie, potem małopolskie, kujawsko-pomorskie, wielkopolskie, łódzkie. Podlaskie i świętokrzyskie powyżej mediany ziemskich. Najwyżej: dolnośląskie, lubuskie, śląskie, opolskie.
+  - Wielkopolskie: najniższe bezrobocie (mediana 3,6%), wysoki udział przemysłu (28%), a płace wśród najniższych. Kontrprzykład dla hipotezy rynku pracy.
+- **Współliniowość**: pary |Spearman| ≥ 0,7: mediana wieku i przyrost (-0,88), rolnictwo i usługi rynkowe (-0,81), lekarze i wyższe (0,78), rolnictwo i gęstość (-0,75), usługi rynkowe i podmioty (0,75), firmy 50+ i % w miastach (0,75), bezrobocie i bezrobotni na ofertę (0,70).
+  - VIF > 10: gęstość 12,5, rolnictwo 12,1, usługi rynkowe 11,6 (przy usuniętym OQ). Po usunięciu gęstości, % w miastach i przyrostu max VIF = 11,1, bo udziały sektorów nadal się wiążą.
+  - Decyzja do etapu 2: nie usuwamy cech ręcznie, porównamy Ridge (rozkłada wagę) i Lasso (wybiera z grupy).
+
 ## Do sprawdzenia w EDA
 - Ile braków ma każda cecha w 2024 i w których powiatach.
 - ~~Czy miasta na prawach powiatu są outlierami~~ i ~~czy logarytm targetu pomaga~~: sprawdzone w sekcji 2.
-- Czy `pct_miasto` i `gestosc` dublują `miasto_npp` (sekcja 3).
+- ~~Czy `pct_miasto` i `gestosc` dublują `miasto_npp`~~: tak, częściowo (sekcja 3.5).
+- Sekcja 4: wnioski i hipoteza badawcza.

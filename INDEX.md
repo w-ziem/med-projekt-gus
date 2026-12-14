@@ -25,7 +25,7 @@ Projekt MED: od czego zależy przeciętne wynagrodzenie w powiecie (dane GUS BDL
 - `data/interim/bdl_2024_long.csv`: te same dane w formacie długim, z kodem GUS przy każdej wartości (do analizy braków).
 
 ## Analiza
-- [notebooks/01_eda.ipynb](notebooks/01_eda.ipynb): analiza eksploracyjna (gotowe: 0. wczytanie i kontrola kolumn, 1. wypełnienie danych, 2. zakresy i zmienność).
+- [notebooks/01_eda.ipynb](notebooks/01_eda.ipynb): analiza eksploracyjna (gotowe: 0. wczytanie i kontrola kolumn, 1. wypełnienie danych, 2. zakresy i zmienność, 3. zależności).
 - `reports/figures/`: wykresy zapisywane przez notebook.
 
 ## Dane
