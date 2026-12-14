@@ -28,6 +28,20 @@ Krótkie wpisy do opisania w raporcie EDA albo do zapamiętania. Dopisujemy na b
 - Hipoteza: wschód Polski zarabia mniej (podział Polska A / Polska B). Sprawdzimy to przez województwo albo przez długość geograficzną.
 - Hipoteza: bliskość dużego miasta podnosi płace, bo do miasta się dojeżdża, a firmy lokują się wokół aglomeracji. Do tego potrzebne są współrzędne z innego źródła niż BDL.
 
+## Zbiór po zbudowaniu (2026-12-14)
+- Gotowy plik: `data/processed/powiaty_2024.csv`, 380 powiatów x 36 kolumn.
+- Wynagrodzenie 2024: od 6138 zł (krotoszyński) do 13 673 zł (lubiński), mediana 7419 zł.
+- Najwyżej nie jest Warszawa (10 715 zł, 3. miejsce), tylko powiaty górnicze: lubiński (miedź, KGHM) i Jastrzębie-Zdrój (węgiel, JSW). Jeden duży, dobrze płacący pracodawca może dominować nad całym powiatem.
+- Najniżej są krotoszyński i kępiński (Wielkopolska), czyli nie wschód Polski. To ciekawy kontrprzykład do hipotezy "wschód = biedniej".
+- Braki danych:
+  - kapitał zagraniczny: 142 z 380 (37%, tajemnica statystyczna),
+  - produkcja sprzedana: 29,
+  - dochody budżetu powiatu: 66, czyli wszystkie miasta na prawach powiatu (nie mają osobnego budżetu powiatu).
+  - Reszta cech jest pełna.
+- % pracujących w przemyśle był ukryty w 9 powiatach. Odtworzyliśmy go dokładnie jako 100% minus pozostałe sektory.
+- Odrzucona cecha: firmy 250+ na 1000 mieszk. GUS zaokrągla ją do 0,1, więc prawie wszędzie wychodzi 0 albo 0,1. Zamiast niej bierzemy firmy 50+ na 10 tys. mieszk.
+- Studenci: 235 powiatów ma 0, bo nie ma w nich uczelni.
+
 ## Do sprawdzenia w EDA
 - Ile braków ma każda cecha w 2024 i w których powiatach.
 - Czy miasta na prawach powiatu są outlierami (Warszawa na pewno).

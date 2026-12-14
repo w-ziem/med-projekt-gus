@@ -6,6 +6,7 @@ Projekt MED: od czego zależy przeciętne wynagrodzenie w powiecie (dane GUS BDL
 - [CLAUDE.md](CLAUDE.md): cel projektu, etapy z punktacją i zasady pracy w repo.
 - [docs/dane.md](docs/dane.md): jakie dane bierzemy i dlaczego, podjęte i otwarte decyzje.
 - [docs/eda_rejestr.md](docs/eda_rejestr.md): rejestr faktów do raportu EDA (krótkie wpisy na bieżąco).
+- [docs/cechy.md](docs/cechy.md): rejestr cech: co każda kolumna mówi, jak ją liczymy, jak wejdzie do modelu, plus nietypowe momenty.
 
 ## Notatki robocze (szczegóły techniczne)
 - [notes/bdl_api.md](notes/bdl_api.md): jak działa API BDL, limity, pułapki i jak pobieramy oszczędnie.
@@ -16,6 +17,11 @@ Projekt MED: od czego zależy przeciętne wynagrodzenie w powiecie (dane GUS BDL
 - [src/bdl_api.py](src/bdl_api.py): klient API BDL z cache na dysku i limitem zapytań.
 - [src/bdl_crawl.py](src/bdl_crawl.py): pobiera drzewo tematów BDL do `data/raw/bdl_subjects.json`.
 - [src/bdl_variables.py](src/bdl_variables.py): pobiera listy zmiennych dla shortlisty tematów do `data/raw/bdl_variables.json`.
+- [src/build_dataset.py](src/build_dataset.py): buduje zbiór 2024 (lista cech, przeliczenia, self-checki).
+
+## Zbiór
+- `data/processed/powiaty_2024.csv`: **gotowy zbiór**, 380 powiatów x 36 kolumn. Czytaj z `dtype={"teryt": str, "wojewodztwo": str, "podregion": str}`.
+- `data/interim/bdl_2024_long.csv`: te same dane w formacie długim, z kodem GUS przy każdej wartości (do analizy braków).
 
 ## Dane
 - `data/raw/bdl_cache/`: surowe odpowiedzi API, po jednym pliku JSON na zapytanie.

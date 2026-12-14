@@ -24,7 +24,19 @@ Ustalenia z rozpoznania API (grudzień 2026). Plik żyje: dopisujemy, gdy coś o
   - Filtr "temat ma dane dla powiatu" to więc `max(levels) >= 5`, a nie `5 in levels`.
 - Jednostki powiatowe: `units?level=5` (4 zapytania, 382 jednostki = 380 + 2 historyczne).
   - `kind`: '1' = powiat ziemski (315), '2' = miasto na prawach powiatu (67). Nazwy miast zaczynają się od "Powiat m.".
-  - id ma 12 znaków, np. `011212001000`. Znaki [2:4] to kod TERYT województwa (12 = małopolskie). `parentId` to podregion NUTS3.
+  - id ma 12 znaków, np. `011212001000`. `id[2:4]` to kod TERYT województwa (12 = małopolskie). `parentId` to podregion NUTS3.
+  - TERYT powiatu to `id[2:4] + id[7:9]`. Sprawdzone: 382 kody unikalne, Warszawa `071412865000` daje 1465, Kraków 1261, Wałbrzych od 2013 daje 0265. Uwaga: `id[8:10]` nie działa, bo daje duplikaty.
+  - Jednostki historyczne: "Powiat m. Wałbrzych do 2002" (0263) i druga do znalezienia przy budowie zbioru.
+- Atrybuty wartości (`attributes?`, 18 kodów), pole `attrId` przy każdej wartości:
+  - Brak danych, choć API zwraca `val = 0`: kody 4, 91 (x, tajemnica / brak informacji), 14 (X), 15 (-, zmiana podziału), 50 (n, jeszcze niedostępne).
+  - Prawdziwe 0: kody 0, 7 i 17 (wartość mniejsza niż format), 94 i 98 (zero z bilansu, np. przyrost).
+  - Kod 97 (p): wartość łączna dla powiatu i miasta na prawach powiatu. Uwaga przy wskaźnikach per capita.
+- Drobiazgi techniczne przy budowie zbioru:
+  - `teryt` i `wojewodztwo` czytaj jako tekst (`dtype=str`), inaczej zniknie zero z przodu.
+  - Łącz po `teryt`, nie po nazwie (powiat krakowski i m. Kraków).
+  - Różne momenty pomiaru: stan na 31.12, przepływ w roku, średnia roczna. Dla przekroju 1 roku to akceptowalne.
+  - Emisja ogółem to głównie CO₂ z elektrowni. Bierzemy wariant bez CO₂ (`1509`).
+  - GUS poprawia dane wstecz. Datę pobrania drukuje `build_dataset.py`.
 - Stronicowanie: `page-size` maks. 100, kolejna strona jest w `links.next`.
 
 ## Pobieranie oszczędnie
