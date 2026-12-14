@@ -18,6 +18,7 @@ Projekt MED: od czego zależy przeciętne wynagrodzenie w powiecie (dane GUS BDL
 - [src/bdl_crawl.py](src/bdl_crawl.py): pobiera drzewo tematów BDL do `data/raw/bdl_subjects.json`.
 - [src/bdl_variables.py](src/bdl_variables.py): pobiera listy zmiennych dla shortlisty tematów do `data/raw/bdl_variables.json`.
 - [src/build_dataset.py](src/build_dataset.py): buduje zbiór 2024 (lista cech, przeliczenia, self-checki).
+- [src/build_report.py](src/build_report.py): składa raport Markdown do PDF (przez Chrome): `python src/build_report.py reports/raport_eda.md`.
 - [requirements.txt](requirements.txt): biblioteki. Środowisko: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`.
 
 ## Zbiór
@@ -26,6 +27,7 @@ Projekt MED: od czego zależy przeciętne wynagrodzenie w powiecie (dane GUS BDL
 
 ## Analiza
 - [notebooks/01_eda.ipynb](notebooks/01_eda.ipynb): analiza eksploracyjna kompletna: 0. kontrola kolumn, 1. wypełnienie, 2. zmienność, 3. zależności, 4. wnioski i hipoteza badawcza.
+- [reports/raport_eda.md](reports/raport_eda.md): **raport z etapu 1** (analiza eksploracyjna zakończona hipotezą badawczą). Wersja do oddania: `reports/raport_eda.pdf`.
 - `reports/figures/`: wykresy zapisywane przez notebook.
 
 ## Dane
