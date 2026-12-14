@@ -27,14 +27,21 @@ Robimy jeden etap naraz. Nie wychodzimy poza to, co jest w opisie etapu.
 - Źródło: Bank Danych Lokalnych GUS (BDL), API `https://bdl.stat.gov.pl/api/v1`. Dokumentacja: https://api.stat.gov.pl/Home/BdlApi
 - Poziom: powiaty, `unit-level=5` (380 jednostek: 314 powiatów ziemskich + 66 miast na prawach powiatu).
 - Zmienna objaśniana: przeciętne miesięczne wynagrodzenie brutto (BDL, temat Wynagrodzenia). Uwaga: GUS liczy ją bez podmiotów do 9 pracujących.
-- Lista wybranych zmiennych (id BDL, nazwa, rok) i uzasadnienie wyboru: `docs/dane.md`.
+- Wybór zmiennych i uzasadnienie: `docs/dane.md`.
 - Surowe odpowiedzi API cache'ujemy w `data/raw/`, gotowy zbiór zapisujemy w `data/processed/`.
 
 ### Zasady pracy z API BDL
 
-- Bez klucza API. GUS ma WAF, który blokuje IP (HTTP 500 ze stroną "Strona została zablokowana ze względów bezpieczeństwa") przy szybkim odpytywaniu. Maksymalnie ok. 1 zapytanie na sekundę.
-- Każdą odpowiedź zapisujemy na dysk i przy ponownym uruchomieniu czytamy z cache, zamiast pytać API drugi raz.
-- Dane pobieramy endpointem `data/by-variable/{id}?unit-level=5&year=...`, z `page-size=100` i stronicowaniem.
+- Każde zapytanie idzie przez `src/bdl_api.py`. Moduł robi cache na dysku, throttling i ma limit zapytań na uruchomienie. Nigdy nie pytamy API z pominięciem cache.
+- Klucz API jest w `.env` (`BDL_API_KEY`).
+- Pobieramy oszczędnie: najpierw metadane, potem filtrujemy lokalnie, a dopiero na końcu dociągamy konkretne dane.
+- Pułapki (WAF, `levels`, curl zamiast urllib) opisuje `notes/bdl_api.md`. Przeczytaj go przed pisaniem nowych zapytań.
+
+## Układ dokumentacji
+
+- `INDEX.md`: spis treści repo, jedna linijka na plik. Aktualizuj go przy każdym nowym albo przeniesionym pliku.
+- `docs/`: dla ludzi. Krótko i prosto, tylko to, co potrzebne do zrozumienia i podjęcia decyzji. Bez szczegółów technicznych.
+- `notes/`: notatki robocze Claude'a, czyli trwały cache wiedzy (id zmiennych, pułapki API, zakresy lat). Ustalenia zapisujemy tutaj, a nie tylko w czacie.
 
 ## Stack
 
@@ -46,8 +53,6 @@ Python 3.13: pandas, numpy, matplotlib, seaborn, scikit-learn, Jupyter. Nowe bib
 - Każde zdanie w raporcie musimy umieć obronić ustnie.
 
 ## Git
-
-- Repo na razie lokalne, remote dodamy później.
 - Claude commituje sam po każdym sensownym postępie, który użytkownik zatwierdził (np. gotowy skrypt pobierający dane, gotowy zbiór, rozdział raportu). Bez zatwierdzenia nie commituje. Push tylko na wyraźną prośbę.
 - Wiadomość commita: tryb rozkazujący, po angielsku, max 50 znaków, bez kropki. Bez `Co-Authored-By` i bez żadnej atrybucji AI.
 - Nie commitujemy sekretów ani `.env`.
