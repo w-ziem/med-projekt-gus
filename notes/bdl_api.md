@@ -30,7 +30,9 @@ Ustalenia z rozpoznania API (grudzień 2026). Plik żyje: dopisujemy, gdy coś o
 - Atrybuty wartości (`attributes?`, 18 kodów), pole `attrId` przy każdej wartości:
   - Brak danych, choć API zwraca `val = 0`: kody 4, 91 (x, tajemnica / brak informacji), 14 (X), 15 (-, zmiana podziału), 50 (n, jeszcze niedostępne).
   - Prawdziwe 0: kody 0, 7 i 17 (wartość mniejsza niż format), 94 i 98 (zero z bilansu, np. przyrost).
-  - Kod 97 (p): wartość łączna dla powiatu i miasta na prawach powiatu. Uwaga przy wskaźnikach per capita.
+  - Kod 97 (p): wartość łączna dla powiatu i miasta na prawach powiatu. Uwaga przy wskaźnikach per capita. W zbiorze 2024 nie występuje.
+  - Kod 11 (M): zmiany metodologiczne, wartość poprawna. Ma go kapitał zagraniczny 2024; nie porównywać z latami sprzed zmiany.
+  - Pełna lista 18 kodów z opisami jest w cache odpowiedzi endpointu `attributes`.
 - Drobiazgi techniczne przy budowie zbioru:
   - `teryt` i `wojewodztwo` czytaj jako tekst (`dtype=str`), inaczej zniknie zero z przodu.
   - Łącz po `teryt`, nie po nazwie (powiat krakowski i m. Kraków).

@@ -42,6 +42,14 @@ Krótkie wpisy do opisania w raporcie EDA albo do zapamiętania. Dopisujemy na b
 - Odrzucona cecha: firmy 250+ na 1000 mieszk. GUS zaokrągla ją do 0,1, więc prawie wszędzie wychodzi 0 albo 0,1. Zamiast niej bierzemy firmy 50+ na 10 tys. mieszk.
 - Studenci: 235 powiatów ma 0, bo nie ma w nich uczelni.
 
+## Kontrola kolumn (2026-12-14)
+- Kody GUS sprawdzone dla wszystkich kolumn. Kodu 97 (wartość łączna powiatu i miasta) nie ma nigdzie.
+- Kapitał zagraniczny: 142 braki (tajemnica), 19 prawdziwych zer (brak spółek z kapitałem zagranicznym), reszta to poprawne wartości z adnotacją GUS "zmiany metodologiczne".
+  - 19 powiatów bez kapitału zagranicznego to głównie wschód i północny wschód. 11 z nich ma płace poniżej mediany kraju, żaden nie przekracza 7900 zł.
+- Środki z UE na mieszkańca: mediana 18 zł jest realna, a nie błędem. Zmienna obejmuje tylko środki UE w budżetach gmin i powiatu.
+  - Wartości skaczą z roku na rok (powiat bocheński: od 2 do 80 zł w latach 2010-2025), bo środki wpływają przy rozliczaniu projektów. To słaba, zaszumiona cecha.
+  - Najwięcej dostają powiaty wschodnie z płacami poniżej mediany. Ewentualna ujemna korelacja z płacą wynikałaby raczej z tego, że środki idą do biedniejszych.
+
 ## Do sprawdzenia w EDA
 - Ile braków ma każda cecha w 2024 i w których powiatach.
 - Czy miasta na prawach powiatu są outlierami (Warszawa na pewno).

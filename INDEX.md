@@ -18,10 +18,15 @@ Projekt MED: od czego zależy przeciętne wynagrodzenie w powiecie (dane GUS BDL
 - [src/bdl_crawl.py](src/bdl_crawl.py): pobiera drzewo tematów BDL do `data/raw/bdl_subjects.json`.
 - [src/bdl_variables.py](src/bdl_variables.py): pobiera listy zmiennych dla shortlisty tematów do `data/raw/bdl_variables.json`.
 - [src/build_dataset.py](src/build_dataset.py): buduje zbiór 2024 (lista cech, przeliczenia, self-checki).
+- [requirements.txt](requirements.txt): biblioteki. Środowisko: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`.
 
 ## Zbiór
 - `data/processed/powiaty_2024.csv`: **gotowy zbiór**, 380 powiatów x 36 kolumn. Czytaj z `dtype={"teryt": str, "wojewodztwo": str, "podregion": str}`.
 - `data/interim/bdl_2024_long.csv`: te same dane w formacie długim, z kodem GUS przy każdej wartości (do analizy braków).
+
+## Analiza
+- [notebooks/01_eda.ipynb](notebooks/01_eda.ipynb): analiza eksploracyjna (na razie sekcja 0: wczytanie i kontrola kolumn).
+- `reports/figures/`: wykresy zapisywane przez notebook.
 
 ## Dane
 - `data/raw/bdl_cache/`: surowe odpowiedzi API, po jednym pliku JSON na zapytanie.
