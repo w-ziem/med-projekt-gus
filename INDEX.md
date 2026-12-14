@@ -6,6 +6,7 @@ Projekt MED: od czego zależy przeciętne wynagrodzenie w powiecie (dane GUS BDL
 - [CLAUDE.md](CLAUDE.md): cel projektu, etapy z punktacją i zasady pracy w repo.
 - [docs/dane.md](docs/dane.md): jakie dane bierzemy i dlaczego, podjęte i otwarte decyzje.
 - [docs/eda_rejestr.md](docs/eda_rejestr.md): rejestr faktów do raportu EDA (krótkie wpisy na bieżąco).
+- [docs/rozklad.md](docs/rozklad.md): podział prac na 3 osoby i plan rozmowy z prowadzącym (co robiliśmy, wnioski, dlaczego).
 - [docs/cechy.md](docs/cechy.md): rejestr cech: co każda kolumna mówi, jak ją liczymy, jak wejdzie do modelu, plus nietypowe momenty.
 
 ## Notatki robocze (szczegóły techniczne)
