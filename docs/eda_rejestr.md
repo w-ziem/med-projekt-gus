@@ -50,6 +50,20 @@ Krótkie wpisy do opisania w raporcie EDA albo do zapamiętania. Dopisujemy na b
   - Wartości skaczą z roku na rok (powiat bocheński: od 2 do 80 zł w latach 2010-2025), bo środki wpływają przy rozliczaniu projektów. To słaba, zaszumiona cecha.
   - Najwięcej dostają powiaty wschodnie z płacami poniżej mediany. Ewentualna ujemna korelacja z płacą wynikałaby raczej z tego, że środki idą do biedniejszych.
 
+## Wypełnienie danych (2026-12-14, notebook sekcja 1)
+- Braki tylko w 3 kolumnach z 36, łącznie 1,7% komórek. Komplet danych ma 174 z 380 powiatów.
+- Braki kapitału zagranicznego (142) nie są losowe. Powiaty bez danych są mniejsze, mają mniej firm, więcej rolnictwa, wyższe bezrobocie i niższe płace (Mann-Whitney, p < 0,001). Udział przemysłu bez różnicy (p = 0,76).
+  - Najwięcej braków we wschodnich województwach: świętokrzyskie 57%, lubelskie 54%. Najmniej: łódzkie 25%, wielkopolskie 26%.
+- Braki produkcji sprzedanej (29) są na obu końcach rozkładu płac:
+  - małe, rolnicze powiaty,
+  - powiaty zdominowane przez jeden zakład, z najwyższymi płacami w Polsce: lubiński (KGHM), Jastrzębie-Zdrój (JSW), Płock, łęczyński (Bogdanka), bełchatowski i kozienicki (elektrownie). GUS ukrywa dane, żeby nie ujawnić wyników jednej firmy.
+- 17 powiatów nie ma ani kapitału, ani produkcji. 12 nie ma tylko produkcji.
+- Usunięcie wierszy z brakami odpada: stracilibyśmy 154 powiaty (40%), w tym najbogatsze i najbiedniejsze.
+- Propozycja do modelu (do potwierdzenia):
+  - kapitał i produkcja: mediana + flaga braku, liczone wewnątrz walidacji krzyżowej,
+  - dochody budżetu powiatu: usunąć, bo dla miast cecha „nie dotyczy”,
+  - studenci: flaga „jest uczelnia”.
+
 ## Do sprawdzenia w EDA
 - Ile braków ma każda cecha w 2024 i w których powiatach.
 - Czy miasta na prawach powiatu są outlierami (Warszawa na pewno).
