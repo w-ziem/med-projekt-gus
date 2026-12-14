@@ -87,8 +87,14 @@ Krótkie wpisy do opisania w raporcie EDA albo do zapamiętania. Dopisujemy na b
   - VIF > 10: gęstość 12,5, rolnictwo 12,1, usługi rynkowe 11,6 (przy usuniętym OQ). Po usunięciu gęstości, % w miastach i przyrostu max VIF = 11,1, bo udziały sektorów nadal się wiążą.
   - Decyzja do etapu 2: nie usuwamy cech ręcznie, porównamy Ridge (rozkłada wagę) i Lasso (wybiera z grupy).
 
+## Hipoteza badawcza (2026-12-14, notebook sekcja 4)
+- Hipotezy wstępne z `docs/dane.md`: potwierdzone dla kapitału, inwestycji, rolnictwa, urbanizacji i wykształcenia. Odrzucone: udział przemysłu, prosty podział wschód-zachód, wiek (znak odwrotny: mediana wieku +0,22, bo starszą ludność mają miasta). Słabe: rynek pracy, demografia.
+- **Hipoteza:** płaca w powiecie zależy przede wszystkim od tego, ile kapitału i jakiej wartości produkcji ma lokalna gospodarka, a nie od liczby pracujących w przemyśle. Rośnie z kapitałem zagranicznym, inwestycjami, produkcją, usługami rynkowymi i wykształceniem, maleje z rolnictwem. Zależności utrzymują się po uwzględnieniu `miasto_npp` i województwa.
+- Tezy do sprawdzenia w etapie 2: (1) znaki współczynników i wybór przez Lasso, (2) odporność na `miasto_npp` i województwo, (3) udział przemysłu ≈ 0, (4) największe błędy w powiatach jednozakładowych.
+- Decyzje dla modelu i ograniczenia: notebook, sekcje 4.3 i 4.4.
+
 ## Do sprawdzenia w EDA
 - Ile braków ma każda cecha w 2024 i w których powiatach.
 - ~~Czy miasta na prawach powiatu są outlierami~~ i ~~czy logarytm targetu pomaga~~: sprawdzone w sekcji 2.
 - ~~Czy `pct_miasto` i `gestosc` dublują `miasto_npp`~~: tak, częściowo (sekcja 3.5).
-- Sekcja 4: wnioski i hipoteza badawcza.
+- ~~Sekcja 4: wnioski i hipoteza badawcza~~: gotowe. Zostaje raport EDA.
