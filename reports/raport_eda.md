@@ -50,7 +50,7 @@ Produkcji sprzedanej brakuje częściej w powiatach z najwyższymi płacami: w g
 
 ![Płace w powiatach z ukrytymi danymi i bez](figures/1_braki_a_placa.png)
 
-**Co z tego wynika.** Usunięcie powiatów z brakami odpada, bo stracilibyśmy 154 powiaty (40%), w tym 6 z 10 najlepiej płacących. Dlatego w modelu:
+**Co z tego wynika.** Usunięcie powiatów z brakami odpada, bo stracilibyśmy 154 powiaty (41%), w tym 6 z 10 najlepiej płacących. Dlatego w modelu:
 - braki kapitału i produkcji uzupełnimy medianą i dodamy flagę „brak danych”, bo sam brak niesie informację o powiecie,
 - dochody budżetu powiatu usuniemy, bo dla miast ta cecha nie istnieje,
 - liczbę studentów zamienimy na flagę „w powiecie jest uczelnia”, bo 235 powiatów ma 0.
@@ -102,7 +102,7 @@ Zależności liczymy na cechach po przekształceniach z sekcji 2 i 3, stosując 
 
 **Najsilniej z płacą wiążą się** (korelacja Spearmana): mały udział rolnictwa (-0,57), kapitał zagraniczny (0,56), % osób z wyższym wykształceniem (0,53), udział usług rynkowych (0,53), inwestycje (0,51) i liczba lekarzy (0,51).
 
-**Bez miast prawie wszystkie korelacje słabną.** Część zależności to więc różnica między miastami a resztą. Spośród cech najsilniej związanych z płacą najmniej tracą: kapitał zagraniczny (0,47 wśród powiatów ziemskich), inwestycje (0,41) i produkcja (0,38). Saldo migracji przeciwnie zyskuje (z 0,13 do 0,25). Naszym zdaniem to efekt przedmieść dużych miast.
+**Bez miast większość korelacji słabnie, w tym wszystkie najsilniejsze.** Część zależności to więc różnica między miastami a resztą. Spośród cech najsilniej związanych z płacą najmniej tracą: kapitał zagraniczny (0,47 wśród powiatów ziemskich), inwestycje (0,41) i produkcja (0,38). Saldo migracji przeciwnie zyskuje (z 0,13 do 0,25). Naszym zdaniem to efekt przedmieść dużych miast.
 
 **Kapitał zagraniczny** ma dane tylko dla 238 powiatów. Na tych samych 238 powiatach silniej wypadają m.in. rolnictwo (-0,70), usługi rynkowe (0,67) i wyższe wykształcenie (0,66), więc nie możemy powiedzieć, że kapitał jest najważniejszy.
 
@@ -142,7 +142,7 @@ Nasze przypuszczenia z etapu wyboru cech wypadły tak (korelacje Spearmana: wszy
 | Kapitał ludzki | więcej osób z wyższym wykształceniem to wyższe płace | zgadza się (0,53 / 0,39) |
 | Geografia | wschód zarabia mniej | zgadza się częściowo (mediana niższa o ok. 210 zł), podlaskie i świętokrzyskie odstają |
 
-**Hipoteza badawcza.** Bierzemy pięć cech o najsilniejszej korelacji z płacą i udział przemysłu. Lekarzy pomijamy: wśród powiatów ziemskich wypadają słabiej niż inwestycje (0,33 wobec 0,41) i są mocno skorelowani z wykształceniem (0,78).
+**Hipoteza badawcza.** Bierzemy pięć cech o najsilniejszej korelacji z płacą i udział przemysłu. Lekarzy i gęstość zaludnienia pomijamy, bo wśród powiatów ziemskich ich korelacje spadają mocniej, do 0,33 i 0,20.
 
 > Przeciętne wynagrodzenie jest wyższe tam, gdzie mniej osób pracuje w rolnictwie, a więcej w usługach rynkowych. Rośnie też wraz z udziałem osób z wyższym wykształceniem oraz z inwestycjami i kapitałem zagranicznym na mieszkańca. Sam udział pracujących w przemyśle nie ma większego znaczenia.
 
@@ -156,4 +156,4 @@ Spodziewamy się, że te zależności utrzymają się po uwzględnieniu wojewód
 - Zmienna objaśniana pomija firmy do 9 pracujących.
 - Zakładamy, że płaca opisuje miejsce pracy, a część cech, np. wykształcenie, dotyczy mieszkańców.
 - Wykształcenie pochodzi ze spisu z 2021 roku, pozostałe cechy z 2024.
-- Braki danych nie są losowe, a uzupełnienie medianą jest kompromisem.
+- Braki danych nie wyglądają na losowe, a uzupełnienie medianą jest kompromisem.

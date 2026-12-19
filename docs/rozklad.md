@@ -50,7 +50,7 @@ Ok. 10 minut, każdy mówi o swojej części. Kolejność jak w raporcie.
 **Braki danych.** Są tylko w 3 kolumnach, ale **nie są losowe**:
 - Kapitału zagranicznego brakuje w 37% powiatów, głównie małych i biedniejszych (test Manna-Whitneya, p < 0,001).
 - Produkcji brakuje częściej tam, gdzie płace są najwyższe (8 z 38 powiatów w górnych 10%). Kojarzymy je z jednym dużym zakładem: KGHM w Lubinie, JSW w Jastrzębiu, rafineria w Płocku.
-- Wniosek: nie usuwamy wierszy, bo stracilibyśmy 40% powiatów. Uzupełniamy medianą i dodajemy flagę braku.
+- Wniosek: nie usuwamy wierszy, bo stracilibyśmy 41% powiatów. Uzupełniamy medianą i dodajemy flagę braku.
 
 Wykres do pokazania: `reports/figures/1_braki_a_placa.png`.
 
@@ -91,7 +91,7 @@ Porównamy Ridge i Lasso, a obróbkę braków zrobimy wewnątrz walidacji krzyż
 
 ## Pytania, które mogą paść
 
-- **Czemu nie usunęliście braków?** Stracilibyśmy 40% powiatów, w tym 6 z 10 najlepiej płacących.
+- **Czemu nie usunęliście braków?** Stracilibyśmy 41% powiatów, w tym 6 z 10 najlepiej płacących.
 - **Czemu Spearman, a nie tylko Pearson?** Rozkłady są skośne i mają wartości odstające. Spearman jest na nie odporny.
 - **Czemu nie usuwacie skorelowanych cech?** Bo regularyzacja (Ridge, Lasso) jest narzędziem dokładnie na ten problem. Ręczny dobór zostawiamy jako punkt odniesienia.
 - **Czy kapitał zagraniczny powoduje wyższe płace?** Tego nie wiemy. Mamy jeden rok przekroju, więc pokazujemy współwystępowanie, a nie przyczynę.

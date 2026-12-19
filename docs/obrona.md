@@ -36,7 +36,7 @@
 - **Które cechy są najsilniejsze?** Rolnictwo -0,57, kapitał zagraniczny 0,56, wyższe wykształcenie 0,53, usługi rynkowe 0,53, inwestycje 0,51, lekarze 0,51.
 - **Dlaczego Spearman?** Działa na rangach, więc jest odporny na wartości odstające i łapie każdą zależność monotoniczną. Pearson mierzy tylko liniową.
 - **Dlaczego kapitał nie jest „najważniejszy”?** Ma dane tylko dla 238 powiatów. Na tych samych 238 silniejsze są m.in. rolnictwo (-0,70) i usługi rynkowe (0,67).
-- **Po co osobno powiaty ziemskie?** Żeby sprawdzić, czy zależność nie wynika tylko z różnicy między miastami a resztą. Prawie wszystkie korelacje wtedy słabną.
+- **Po co osobno powiaty ziemskie?** Żeby sprawdzić, czy zależność nie wynika tylko z różnicy między miastami a resztą. Większość korelacji wtedy słabnie.
 - **Co z przemysłem?** Korelacja 0,00. Powiat kępiński ma najwyższy udział przemysłu (47%) i drugą najniższą płacę.
 - **Czy wschód zarabia mniej?** Tak, mediana 7189 zł wobec 7403 zł, ale podlaskie i świętokrzyskie są powyżej mediany.
 - **Co to jest współliniowość?** Dwie cechy niosą podobną informację i regresja nie umie rozdzielić ich wpływu.
@@ -49,7 +49,7 @@
 
 ## Hipoteza i etap 2 (4)
 - **Skąd hipoteza?** Z pięciu cech o najsilniejszej korelacji z płacą w 3.1. Do tego udział przemysłu, który nas zaskoczył.
-- **Dlaczego nie ma w niej lekarzy?** Wśród powiatów ziemskich wypadają słabiej niż inwestycje (0,33 wobec 0,41) i są mocno skorelowani z wykształceniem (0,78).
+- **Dlaczego nie ma w niej lekarzy?** Wśród powiatów ziemskich ich korelacja spada mocniej niż inwestycji czy kapitału (do 0,33, a tamte do 0,41 i 0,47). Z tego samego powodu pomijamy gęstość (0,20).
 - **Kiedy uznacie ją za potwierdzoną?** Gdy znaki współczynników będą zgodne z hipotezą, nie zmienią się po dodaniu miasta i województwa, a Lasso nie wyzeruje tych cech.
 - **Czym różnią się Ridge i Lasso?** Obie karzą duże współczynniki. Ridge je zmniejsza, a Lasso część z nich zeruje.
 - **Po co standaryzacja?** Kara zależy od wielkości współczynnika, a ta od jednostki cechy.
@@ -61,5 +61,6 @@
 - Wysokie płace pod Warszawą i Wrocławiem przez firmy na obrzeżach: przypuszczenie.
 - Środki z UE trafiające częściej do biedniejszych powiatów: przypuszczenie. Widzimy tylko słabą korelację (-0,17).
 - Podział na Polskę Wschodnią (5 województw): nasz wybór.
+- Zależności utrzymają się po uwzględnieniu województwa: przypuszczenie, nie sprawdzaliśmy tego.
 - Płaca według miejsca pracy: założenie, definicji GUS nie potwierdziliśmy.
 - Wysokiej płacy w powiecie poddębickim nie umiemy wyjaśnić.

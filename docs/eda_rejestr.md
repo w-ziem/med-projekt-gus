@@ -58,7 +58,7 @@ Krótkie wpisy do opisania w raporcie EDA albo do zapamiętania. Dopisujemy na b
   - wśród reszty przeważają małe, rolnicze powiaty (wyjątki: piaseczyński, grodziski, Żory),
   - na górze są powiaty kojarzone z jednym zakładem (wiedza spoza zbioru): lubiński (KGHM), Jastrzębie-Zdrój (JSW), Płock, łęczyński (Bogdanka), bełchatowski i kozienicki (elektrownie). GUS ukrywa dane, żeby nie ujawnić wyników jednej firmy.
 - 17 powiatów nie ma ani kapitału, ani produkcji. 12 nie ma tylko produkcji.
-- Usunięcie wierszy z brakami odpada: stracilibyśmy 154 powiaty (40%), w tym 6 z 10 najlepiej i 2 z 10 najsłabiej płacących.
+- Usunięcie wierszy z brakami odpada: stracilibyśmy 154 powiaty (41%), w tym 6 z 10 najlepiej i 2 z 10 najsłabiej płacących.
 - Propozycja do modelu (do potwierdzenia):
   - kapitał i produkcja: mediana + flaga braku, liczone wewnątrz walidacji krzyżowej,
   - dochody budżetu powiatu: usunąć, bo dla miast cecha „nie dotyczy”,
@@ -79,7 +79,7 @@ Krótkie wpisy do opisania w raporcie EDA albo do zapamiętania. Dopisujemy na b
 - Liczone na cechach po przekształceniach (12 logarytmów, flaga uczelni, bez dochodów powiatu). Korelacje Pearsona i Spearmana dla wszystkich powiatów i osobno dla ziemskich.
 - Najsilniej z płacą (Spearman): udział rolnictwa -0,57, log kapitału zagranicznego 0,56, % z wyższym 0,53, udział usług rynkowych 0,53, log inwestycji 0,51, log lekarzy 0,51.
 - Kapitał zagraniczny ma dane dla 238 powiatów. Na tych samych 238 jest dopiero 7. (rolnictwo -0,70, usługi rynkowe 0,67, wyższe 0,66, kapitał 0,56). Dlatego nie piszemy, że jest najważniejszy.
-- Bez miast na prawach powiatu prawie wszystkie korelacje słabną. Spośród najsilniejszych cech najmniej tracą: kapitał (0,47), inwestycje (0,41), produkcja (0,38). Saldo migracji rośnie z 0,13 do 0,25, bo najwyższe saldo mają przedmieścia (wrocławski, grodziski, legionowski, gdański...).
+- Bez miast na prawach powiatu większość korelacji słabnie (22 z 27), w tym wszystkie najsilniejsze. Spośród najsilniejszych cech najmniej tracą: kapitał (0,47), inwestycje (0,41), produkcja (0,38). Saldo migracji rośnie z 0,13 do 0,25, bo najwyższe saldo mają przedmieścia (wrocławski, grodziski, legionowski, gdański...).
 - Logarytm płacy zmienia korelacje o ≤ 0,03.
 - **Udział przemysłu**: udział pracujących w przemyśle nie wiąże się z płacą (Spearman 0,00; wśród ziemskich 0,11). Kępiński ma najwyższy udział przemysłu w Polsce (47%) i drugą najniższą płacę. Produkcja sprzedana na mieszkańca działa lepiej (0,38 wśród ziemskich), ale też ma wyjątki (kępiński, wieruszowski).
 - **Geografia**: różnice między województwami istotne (Kruskal-Wallis, powiaty ziemskie, p = 2·10⁻¹¹). Wschód jako całość zarabia mniej (mediana 7189 zł wobec 7403 zł, p = 1,8·10⁻⁵), ale podział nie jest prosty. Najniżej: lubelskie, warmińsko-mazurskie, podkarpackie, potem małopolskie, kujawsko-pomorskie, wielkopolskie, łódzkie. Podlaskie i świętokrzyskie powyżej mediany ziemskich. Najwyżej: dolnośląskie, lubuskie, śląskie, opolskie.
