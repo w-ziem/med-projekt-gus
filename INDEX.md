@@ -10,6 +10,9 @@ Projekt MED: od czego zależy przeciętne wynagrodzenie w powiecie (dane GUS BDL
 - [docs/rozklad.md](docs/rozklad.md): podział prac na 3 osoby i plan rozmowy z prowadzącym (co robiliśmy, wnioski, dlaczego).
 - [docs/cechy.md](docs/cechy.md): rejestr cech: co każda kolumna mówi, jak ją liczymy, jak wejdzie do modelu, plus nietypowe momenty.
 
+## Skille Claude'a
+- [.claude/skills/sprawdz-raport/SKILL.md](.claude/skills/sprawdz-raport/SKILL.md): sprawdzanie dowolnego raportu przed oddaniem, krok po kroku. Prompty dla subagentów: [prompty.md](.claude/skills/sprawdz-raport/prompty.md).
+
 ## Notatki robocze (szczegóły techniczne)
 - [notes/bdl_api.md](notes/bdl_api.md): jak działa API BDL, limity, pułapki i jak pobieramy oszczędnie.
 - [notes/bdl_zmienne.md](notes/bdl_zmienne.md): shortlista zmiennych z id BDL i zakresem lat.

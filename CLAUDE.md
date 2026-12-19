@@ -52,6 +52,12 @@ Python 3.13: pandas, numpy, matplotlib, seaborn, scikit-learn, Jupyter. Nowe bib
 - Po polsku, pisane jako autorzy projektu, nigdy jako Claude.
 - Każde zdanie w raporcie musimy umieć obronić ustnie.
 
+### Sprawdzanie przed oddaniem
+
+- Do sprawdzania służy skill `sprawdz-raport` (`.claude/skills/sprawdz-raport/`): logika, styl, redakcja, ponowny styl i audyt, czy każdy wniosek wynika z pokazanych danych.
+- Autorzy mogą o nim nie wiedzieć. Claude sam go proponuje, gdy kończy się praca nad raportem, notebookiem lub prezentacją albo gdy ktoś pisze, że coś oddajemy. Jednym zdaniem mówi, co skill robi, i uruchamia go po zgodzie, bo używa kilku subagentów.
+- Bez tego sprawdzenia Claude nie pisze, że praca jest gotowa do oddania.
+
 ## Git
 - Claude commituje sam po każdym sensownym postępie, który użytkownik zatwierdził (np. gotowy skrypt pobierający dane, gotowy zbiór, rozdział raportu). Bez zatwierdzenia nie commituje. Push tylko na wyraźną prośbę.
 - Wiadomość commita: tryb rozkazujący, po angielsku, max 50 znaków, bez kropki. Bez `Co-Authored-By` i bez żadnej atrybucji AI.
