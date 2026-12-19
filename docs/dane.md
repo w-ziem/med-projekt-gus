@@ -22,7 +22,7 @@ Pogrupowaliśmy ich według hipotezy, którą każda grupa sprawdza.
 
 | Grupa | Hipoteza | Cechy |
 |---|---|---|
-| Struktura gospodarki | Przemysł i duże firmy płacą więcej niż rolnictwo | % pracujących w rolnictwie / przemyśle / usługach, firmy 250+ na 1000 mieszk., kapitał zagraniczny na mieszk., nakłady inwestycyjne na mieszk., produkcja sprzedana przemysłu na mieszk. |
+| Struktura gospodarki | Przemysł i duże firmy płacą więcej niż rolnictwo | % pracujących w rolnictwie / przemyśle / usługach, firmy 50+ na 10 tys. mieszk., kapitał zagraniczny na mieszk., nakłady inwestycyjne na mieszk., produkcja sprzedana przemysłu na mieszk. |
 | Rynek pracy | Gdzie brakuje pracy, tam płace są niższe | stopa bezrobocia, bezrobotni na 1 ofertę pracy |
 | Przedsiębiorczość | Więcej firm oznacza większą konkurencję o pracownika | podmioty REGON na 10 tys. ludności |
 | Urbanizacja | Miasta płacą więcej | % ludności w miastach, gęstość zaludnienia, flaga "miasto na prawach powiatu" |

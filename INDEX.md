@@ -6,6 +6,7 @@ Projekt MED: od czego zależy przeciętne wynagrodzenie w powiecie (dane GUS BDL
 - [CLAUDE.md](CLAUDE.md): cel projektu, etapy z punktacją i zasady pracy w repo.
 - [docs/dane.md](docs/dane.md): jakie dane bierzemy i dlaczego, podjęte i otwarte decyzje.
 - [docs/eda_rejestr.md](docs/eda_rejestr.md): rejestr faktów do raportu EDA (krótkie wpisy na bieżąco).
+- [docs/obrona.md](docs/obrona.md): pytania i odpowiedzi na obronę etapu 1.
 - [docs/rozklad.md](docs/rozklad.md): podział prac na 3 osoby i plan rozmowy z prowadzącym (co robiliśmy, wnioski, dlaczego).
 - [docs/cechy.md](docs/cechy.md): rejestr cech: co każda kolumna mówi, jak ją liczymy, jak wejdzie do modelu, plus nietypowe momenty.
 
@@ -24,11 +25,14 @@ Projekt MED: od czego zależy przeciętne wynagrodzenie w powiecie (dane GUS BDL
 
 ## Zbiór
 - `data/processed/powiaty_2024.csv`: **gotowy zbiór**, 380 powiatów x 36 kolumn. Czytaj z `dtype={"teryt": str, "wojewodztwo": str, "podregion": str}`.
-- `data/interim/bdl_2024_long.csv`: te same dane w formacie długim, z kodem GUS przy każdej wartości (do analizy braków).
+- `data/interim/powiaty_2024_przed_czyszczeniem.csv`: dane sprzed czyszczenia, prosto z BDL: jeden wiersz to jedna wartość jednej cechy w powiecie, z kodem GUS (do kontroli braków).
+
+## Do oddania
+- `etap1_WZ_DB_LL/`: paczka na etap 1: notebook i oba pliki CSV w jednym katalogu. Notebook to `notebooks/01_eda.ipynb` pod nazwą `analiza_eksploracyjna_1_WZ_DB_LL.ipynb`, różni się od wersji roboczej tylko ścieżkami do CSV i brakiem zapisu wykresów do plików.
 
 ## Analiza
 - [notebooks/01_eda.ipynb](notebooks/01_eda.ipynb): analiza eksploracyjna kompletna: 0. kontrola kolumn, 1. wypełnienie, 2. zmienność, 3. zależności, 4. wnioski i hipoteza badawcza.
-- [reports/raport_eda.md](reports/raport_eda.md): **raport z etapu 1** (analiza eksploracyjna zakończona hipotezą badawczą). Wersja do oddania: `reports/raport_eda.pdf`.
+- [reports/raport_eda.md](reports/raport_eda.md): skrót notebooka w formie raportu (też jako `reports/raport_eda.pdf`). Nie jest oddawany, na etap 1 idzie `etap1_WZ_DB_LL/`.
 - `reports/figures/`: wykresy zapisywane przez notebook.
 
 ## Dane

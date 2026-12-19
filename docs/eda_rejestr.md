@@ -54,11 +54,11 @@ Krótkie wpisy do opisania w raporcie EDA albo do zapamiętania. Dopisujemy na b
 - Braki tylko w 3 kolumnach z 36, łącznie 1,7% komórek. Komplet danych ma 174 z 380 powiatów.
 - Braki kapitału zagranicznego (142) nie są losowe. Powiaty bez danych są mniejsze, mają mniej firm, więcej rolnictwa, wyższe bezrobocie i niższe płace (Mann-Whitney, p < 0,001). Udział przemysłu bez różnicy (p = 0,76).
   - Najwięcej braków we wschodnich województwach: świętokrzyskie 57%, lubelskie 54%. Najmniej: łódzkie 25%, wielkopolskie 26%.
-- Braki produkcji sprzedanej (29) są na obu końcach rozkładu płac:
-  - małe, rolnicze powiaty,
-  - powiaty zdominowane przez jeden zakład, z najwyższymi płacami w Polsce: lubiński (KGHM), Jastrzębie-Zdrój (JSW), Płock, łęczyński (Bogdanka), bełchatowski i kozienicki (elektrownie). GUS ukrywa dane, żeby nie ujawnić wyników jednej firmy.
+- Produkcji sprzedanej (29 braków) brakuje częściej tam, gdzie płace są najwyższe: 8 z 38 powiatów w górnych 10%, 21 z 342 wśród pozostałych.
+  - wśród reszty przeważają małe, rolnicze powiaty (wyjątki: piaseczyński, grodziski, Żory),
+  - na górze są powiaty kojarzone z jednym zakładem (wiedza spoza zbioru): lubiński (KGHM), Jastrzębie-Zdrój (JSW), Płock, łęczyński (Bogdanka), bełchatowski i kozienicki (elektrownie). GUS ukrywa dane, żeby nie ujawnić wyników jednej firmy.
 - 17 powiatów nie ma ani kapitału, ani produkcji. 12 nie ma tylko produkcji.
-- Usunięcie wierszy z brakami odpada: stracilibyśmy 154 powiaty (40%), w tym najbogatsze i najbiedniejsze.
+- Usunięcie wierszy z brakami odpada: stracilibyśmy 154 powiaty (40%), w tym 6 z 10 najlepiej i 2 z 10 najsłabiej płacących.
 - Propozycja do modelu (do potwierdzenia):
   - kapitał i produkcja: mediana + flaga braku, liczone wewnątrz walidacji krzyżowej,
   - dochody budżetu powiatu: usunąć, bo dla miast cecha „nie dotyczy”,
@@ -67,7 +67,7 @@ Krótkie wpisy do opisania w raporcie EDA albo do zapamiętania. Dopisujemy na b
 ## Zakresy i zmienność (2026-12-14, notebook sekcja 2)
 - Płace różnią się między powiatami mało: CV = 0,11, rozpiętość 6138-13 673 zł. Rozkład jest prawostronnie skośny (skośność 2,9, kurtoza 14).
   - Logarytm zmniejsza skośność tylko do 2,0. Bez 2 najwyższych powiatów skośność spada do 1,8.
-  - Powyżej górnej granicy IQR (8834 zł) jest 25 powiatów, w tym 13 miast na prawach powiatu. Trzy typy: duże miasta, powiaty z jednym dużym zakładem (górnictwo, energetyka, rafineria), przedmieścia Warszawy i Wrocławia (pruszkowski, warszawski zachodni, grodziski, wrocławski).
+  - Powyżej górnej granicy IQR (8834 zł) jest 25 powiatów, w tym 13 miast na prawach powiatu. Większość pasuje do trzech grup (poza nimi m.in. poddębicki, wołowski, sochaczewski): duże miasta, powiaty z jednym dużym zakładem (górnictwo, energetyka, rafineria), przedmieścia Warszawy i Wrocławia (pruszkowski, warszawski zachodni, grodziski, wrocławski).
   - To prawdziwe wartości, nie błędy. Nie usuwamy ich.
 - Miasta na prawach powiatu: mediana płac 8202 zł wobec 7345 zł w powiatach ziemskich (+857 zł), ale zakresy się nakładają. Najwyższa płaca w kraju (lubiński) jest w powiecie ziemskim.
 - Cechy gospodarcze mają rozpiętość do 200× (gęstość), 150× (inwestycje), 130× (produkcja) i dużą skośność. Cechy demograficzne są prawie stałe (CV: % w wieku produkcyjnym 0,02, mediana wieku 0,04).
@@ -78,23 +78,24 @@ Krótkie wpisy do opisania w raporcie EDA albo do zapamiętania. Dopisujemy na b
 ## Zależności (2026-12-14, notebook sekcja 3)
 - Liczone na cechach po przekształceniach (12 logarytmów, flaga uczelni, bez dochodów powiatu). Korelacje Pearsona i Spearmana dla wszystkich powiatów i osobno dla ziemskich.
 - Najsilniej z płacą (Spearman): udział rolnictwa -0,57, log kapitału zagranicznego 0,56, % z wyższym 0,53, udział usług rynkowych 0,53, log inwestycji 0,51, log lekarzy 0,51.
-- Bez miast na prawach powiatu prawie wszystkie korelacje słabną. Najmniej tracą cechy gospodarcze: kapitał (0,47), inwestycje (0,41), produkcja (0,38). Saldo migracji rośnie z 0,13 do 0,25, bo najwyższe saldo mają przedmieścia (wrocławski, grodziski, legionowski, gdański...).
+- Kapitał zagraniczny ma dane dla 238 powiatów. Na tych samych 238 jest dopiero 7. (rolnictwo -0,70, usługi rynkowe 0,67, wyższe 0,66, kapitał 0,56). Dlatego nie piszemy, że jest najważniejszy.
+- Bez miast na prawach powiatu prawie wszystkie korelacje słabną. Spośród najsilniejszych cech najmniej tracą: kapitał (0,47), inwestycje (0,41), produkcja (0,38). Saldo migracji rośnie z 0,13 do 0,25, bo najwyższe saldo mają przedmieścia (wrocławski, grodziski, legionowski, gdański...).
 - Logarytm płacy zmienia korelacje o ≤ 0,03.
-- **Paradoks przemysłu**: udział pracujących w przemyśle nie wiąże się z płacą (Spearman 0,00; wśród ziemskich 0,11). Kępiński ma najwyższy udział przemysłu w Polsce (47%) i drugą najniższą płacę. Produkcja sprzedana na mieszkańca działa lepiej (0,38 wśród ziemskich), ale też ma wyjątki (kępiński, wieruszowski).
-- **Geografia**: różnice między województwami istotne (Kruskal-Wallis, powiaty ziemskie, p = 2·10⁻¹¹), ale nie wschód-zachód. Najniżej: lubelskie, warmińsko-mazurskie, podkarpackie, potem małopolskie, kujawsko-pomorskie, wielkopolskie, łódzkie. Podlaskie i świętokrzyskie powyżej mediany ziemskich. Najwyżej: dolnośląskie, lubuskie, śląskie, opolskie.
+- **Udział przemysłu**: udział pracujących w przemyśle nie wiąże się z płacą (Spearman 0,00; wśród ziemskich 0,11). Kępiński ma najwyższy udział przemysłu w Polsce (47%) i drugą najniższą płacę. Produkcja sprzedana na mieszkańca działa lepiej (0,38 wśród ziemskich), ale też ma wyjątki (kępiński, wieruszowski).
+- **Geografia**: różnice między województwami istotne (Kruskal-Wallis, powiaty ziemskie, p = 2·10⁻¹¹). Wschód jako całość zarabia mniej (mediana 7189 zł wobec 7403 zł, p = 1,8·10⁻⁵), ale podział nie jest prosty. Najniżej: lubelskie, warmińsko-mazurskie, podkarpackie, potem małopolskie, kujawsko-pomorskie, wielkopolskie, łódzkie. Podlaskie i świętokrzyskie powyżej mediany ziemskich. Najwyżej: dolnośląskie, lubuskie, śląskie, opolskie.
   - Wielkopolskie: najniższe bezrobocie (mediana 3,6%), wysoki udział przemysłu (28%), a płace wśród najniższych. Kontrprzykład dla hipotezy rynku pracy.
 - **Współliniowość**: pary |Spearman| ≥ 0,7: mediana wieku i przyrost (-0,88), rolnictwo i usługi rynkowe (-0,81), lekarze i wyższe (0,78), rolnictwo i gęstość (-0,75), usługi rynkowe i podmioty (0,75), firmy 50+ i % w miastach (0,75), bezrobocie i bezrobotni na ofertę (0,70).
   - VIF > 10: gęstość 12,5, rolnictwo 12,1, usługi rynkowe 11,6 (przy usuniętym OQ). Po usunięciu gęstości, % w miastach i przyrostu max VIF = 11,1, bo udziały sektorów nadal się wiążą.
   - Decyzja do etapu 2: nie usuwamy cech ręcznie, porównamy Ridge (rozkłada wagę) i Lasso (wybiera z grupy).
 
-## Hipoteza badawcza (2026-12-14, notebook sekcja 4)
-- Hipotezy wstępne z `docs/dane.md`: potwierdzone dla kapitału, inwestycji, rolnictwa, urbanizacji i wykształcenia. Odrzucone: udział przemysłu, prosty podział wschód-zachód, wiek (znak odwrotny: mediana wieku +0,22, bo starszą ludność mają miasta). Słabe: rynek pracy, demografia.
-- **Hipoteza:** płaca w powiecie zależy przede wszystkim od tego, ile kapitału i jakiej wartości produkcji ma lokalna gospodarka, a nie od liczby pracujących w przemyśle. Rośnie z kapitałem zagranicznym, inwestycjami, produkcją, usługami rynkowymi i wykształceniem, maleje z rolnictwem. Zależności utrzymują się po uwzględnieniu `miasto_npp` i województwa.
-- Tezy do sprawdzenia w etapie 2: (1) znaki współczynników i wybór przez Lasso, (2) odporność na `miasto_npp` i województwo, (3) udział przemysłu ≈ 0, (4) największe błędy w powiatach jednozakładowych.
-- Decyzje dla modelu i ograniczenia: notebook, sekcje 4.3 i 4.4.
+## Hipoteza badawcza (zmieniona 2026-12-19, notebook sekcja 4)
+- **Hipoteza:** Przeciętne wynagrodzenie jest wyższe tam, gdzie mniej osób pracuje w rolnictwie, a więcej w usługach rynkowych. Rośnie też wraz z udziałem osób z wyższym wykształceniem oraz z inwestycjami i kapitałem zagranicznym na mieszkańca. Sam udział pracujących w przemyśle nie ma większego znaczenia.
+- Wcześniejsza wersja mówiła, że płaca zależy „przede wszystkim” od kapitału i produkcji. Dane tego nie pokazują: produkcja jest 11. na liście korelacji (0,43), a kapitał 7. na wspólnych 238 powiatach.
+- Kryteria na etap 2: (1) znaki współczynników, (2) znaki bez zmian po dodaniu `miasto_npp` i województwa, a Lasso nie zeruje tych cech, (3) współczynnik przy udziale przemysłu mniejszy co do modułu niż przy każdej z pięciu cech.
+- Ocena przypuszczeń, ustalenia dla modelu i ograniczenia: notebook, sekcje 4.1, 4.3 i 4.4.
 
 ## Do sprawdzenia w EDA
 - Ile braków ma każda cecha w 2024 i w których powiatach.
 - ~~Czy miasta na prawach powiatu są outlierami~~ i ~~czy logarytm targetu pomaga~~: sprawdzone w sekcji 2.
 - ~~Czy `pct_miasto` i `gestosc` dublują `miasto_npp`~~: tak, częściowo (sekcja 3.5).
-- ~~Sekcja 4: wnioski i hipoteza badawcza~~: gotowe. Zostaje raport EDA.
+- ~~Sekcja 4: wnioski i hipoteza badawcza~~: gotowe.

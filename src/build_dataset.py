@@ -1,5 +1,5 @@
 # Builds the powiat dataset for 2024 from BDL (see docs/cechy.md).
-# Output: data/interim/bdl_2024_long.csv (raw values + attribute codes) and data/processed/powiaty_2024.csv.
+# Output: data/interim/powiaty_2024_przed_czyszczeniem.csv (raw values + attribute codes) and data/processed/powiaty_2024.csv.
 # Run from repo root: python src/build_dataset.py
 import datetime, os
 import pandas as pd
@@ -53,7 +53,7 @@ for col, (var_id, year) in VARS.items():
                          "wartosc": v["val"], "atrybut": v["attrId"]})
 long = pd.DataFrame(rows)
 os.makedirs("data/interim", exist_ok=True)
-long.to_csv("data/interim/bdl_2024_long.csv", index=False, encoding="utf-8")
+long.to_csv("data/interim/powiaty_2024_przed_czyszczeniem.csv", index=False, encoding="utf-8")
 
 # 2. wide file: one row per powiat
 long.loc[long["atrybut"].isin(MISSING_ATTR), "wartosc"] = None

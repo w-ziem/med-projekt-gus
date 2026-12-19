@@ -4,7 +4,7 @@
 Metody Eksploracji Danych, Politechnika Warszawska
 Autorzy: Wojciech Ziembowicz, Damian Brudkowski, Łukasz Leśniak
 
-Obliczenia i wszystkie wykresy: `notebooks/01_eda.ipynb`. Budowa zbioru: `src/build_dataset.py`.
+To skrót notebooka. Na etap 1 oddajemy sam notebook z danymi (`etap1_WZ_DB_LL/`). Obliczenia i wszystkie wykresy: `notebooks/01_eda.ipynb`. Budowa zbioru: `src/build_dataset.py`.
 
 ## 1. Cel i dane
 
@@ -14,7 +14,7 @@ Chcemy ustalić, od czego zależy przeciętne miesięczne wynagrodzenie brutto w
 
 **Jednostki.** 380 powiatów: 314 ziemskich i 66 miast na prawach powiatu. Jeden wiersz to jeden powiat.
 
-**Zmienna objaśniana.** Przeciętne miesięczne wynagrodzenie brutto [zł]. GUS nie wlicza do niej firm zatrudniających do 9 osób, więc mówimy o płacach w średnich i dużych firmach.
+**Zmienna objaśniana.** Przeciętne miesięczne wynagrodzenie brutto [zł]. Nie obejmuje mikrofirm, czyli firm do 9 pracujących, więc nasze wnioski też ich nie dotyczą.
 
 **Cechy.** 28 cech liczbowych w 7 grupach, do tego województwo:
 
@@ -44,13 +44,13 @@ Braki są tylko w 3 kolumnach z 36, łącznie 1,7% komórek. Komplet danych ma j
 
 Dodatkowo % pracujących w przemyśle był ukryty w 9 powiatach. Odtworzyliśmy go dokładnie jako 100% minus pozostałe sektory.
 
-**Braki nie są losowe.** Powiaty bez danych o kapitale zagranicznym są mniejsze, mają mniej firm, więcej rolnictwa, wyższe bezrobocie i niższe płace. Wszystkie te różnice są istotne w teście Manna-Whitneya (p < 0,001). Najwięcej braków jest w województwach świętokrzyskim (57%) i lubelskim (54%), najmniej w łódzkim (25%).
+**Braki kapitału nie wyglądają na losowe.** Powiaty bez danych o kapitale zagranicznym są mniejsze, mają mniej firm, więcej rolnictwa, wyższe bezrobocie i niższe płace. Wszystkie te różnice są istotne w teście Manna-Whitneya (p < 0,001). Najwięcej braków jest w województwach świętokrzyskim (57%) i lubelskim (54%), najmniej w łódzkim (25%).
 
-Braki produkcji sprzedanej występują na **obu końcach** skali płac. Część to małe, rolnicze powiaty. Pozostałe to powiaty z najwyższymi płacami w Polsce, w których dominuje jeden duży zakład: lubiński (KGHM), Jastrzębie-Zdrój (JSW), Płock (rafineria), łęczyński (kopalnia Bogdanka), bełchatowski i kozienicki (elektrownie). Tajemnica statystyczna chroni tam dane pojedynczej firmy.
+Produkcji sprzedanej brakuje częściej w powiatach z najwyższymi płacami: w górnych 10% to 8 powiatów z 38, a wśród pozostałych 21 z 342. Są wśród nich powiaty, które kojarzymy z jednym dużym zakładem: lubiński (KGHM), Jastrzębie-Zdrój (JSW), Płock (rafineria), łęczyński (kopalnia Bogdanka), bełchatowski i kozienicki (elektrownie). O zakładach wiemy spoza zbioru. Wśród pozostałych przeważają małe, rolnicze powiaty.
 
 ![Płace w powiatach z ukrytymi danymi i bez](figures/1_braki_a_placa.png)
 
-**Co z tego wynika.** Usunięcie powiatów z brakami odpada, bo stracilibyśmy 154 powiaty (40%), w tym jednocześnie najbiedniejsze i najbogatsze. Dlatego w modelu:
+**Co z tego wynika.** Usunięcie powiatów z brakami odpada, bo stracilibyśmy 154 powiaty (40%), w tym 6 z 10 najlepiej płacących. Dlatego w modelu:
 - braki kapitału i produkcji uzupełnimy medianą i dodamy flagę „brak danych”, bo sam brak niesie informację o powiecie,
 - dochody budżetu powiatu usuniemy, bo dla miast ta cecha nie istnieje,
 - liczbę studentów zamienimy na flagę „w powiecie jest uczelnia”, bo 235 powiatów ma 0.
@@ -73,12 +73,14 @@ Braki produkcji sprzedanej występują na **obu końcach** skali płac. Część
 
 CV to współczynnik zmienności (odchylenie standardowe / średnia). Pełna tabela dla wszystkich cech jest w notebooku.
 
-**Zmienna objaśniana.** Płace różnią się między powiatami mało (CV = 0,11), ale ich rozkład ma długi prawy ogon. Powyżej górnej granicy reguły 1,5 × IQR (8834 zł) jest 25 powiatów trzech typów:
+**Zmienna objaśniana.** Płace różnią się między powiatami mało (CV = 0,11), ale ich rozkład ma długi prawy ogon. Powyżej górnej granicy reguły 1,5 × IQR (8834 zł) jest 25 powiatów. Większość da się przypisać do trzech grup:
 - duże miasta (Warszawa, Kraków, Gdańsk, Katowice, Poznań, Wrocław),
-- powiaty z jednym dużym zakładem (górnictwo, energetyka, rafineria),
-- przedmieścia Warszawy i Wrocławia (pruszkowski, warszawski zachodni, grodziski, wrocławski).
+- powiaty kojarzone z jednym dużym zakładem (górnictwo, energetyka, rafineria),
+- okolice Warszawy i Wrocławia (pruszkowski, warszawski zachodni, grodziski, wrocławski).
 
-Logarytm zmniejsza skośność tylko z 2,9 do 2,0, bo ogon tworzą pojedyncze skrajne powiaty. To prawdziwe wartości, nie błędy, więc ich nie usuwamy.
+Nie wszystko umiemy wytłumaczyć, np. wysokiej płacy w rolniczym powiecie poddębickim.
+
+Logarytm zmniejsza skośność tylko z 2,9 do 2,0. Częściowo odpowiadają za to dwa najwyższe powiaty: bez nich skośność po logarytmie wynosi 1,4. Wszystkie wartości płacy mają w BDL kod zwykłej wartości, więc nie mamy podstaw uznać skrajnych za błędy i ich nie usuwamy.
 
 ![Rozkład wynagrodzenia](figures/2_wynagrodzenie_rozklad.png)
 
@@ -88,7 +90,7 @@ Przyjęliśmy jedną regułę przekształcania: logarytmujemy `log(1 + x)` cech�
 
 ![Logarytm wyrównuje rozkłady](figures/2_log_przed_po.png)
 
-**Miasta na prawach powiatu** to praktycznie osobna populacja. Mają medianę płac o 857 zł wyższą niż powiaty ziemskie, ok. 19 razy większą medianę gęstości zaludnienia, 3 razy więcej lekarzy i prawie nie mają pracujących w rolnictwie (mediana 1,1% wobec 11,6%). Najwyższa płaca w kraju jest jednak w powiecie ziemskim (lubińskim).
+**Miasta na prawach powiatu** różnią się od powiatów ziemskich pod wieloma względami. Mają medianę płac o 857 zł wyższą niż powiaty ziemskie, ok. 19 razy większą medianę gęstości zaludnienia, 3 razy więcej lekarzy i prawie nie mają pracujących w rolnictwie (mediana 1,1% wobec 11,6%). Najwyższa płaca w kraju jest jednak w powiecie ziemskim (lubińskim).
 
 ![Miasta na prawach powiatu a powiaty ziemskie](figures/2_npp_cechy.png)
 
@@ -100,57 +102,58 @@ Zależności liczymy na cechach po przekształceniach z sekcji 2 i 3, stosując 
 
 **Najsilniej z płacą wiążą się** (korelacja Spearmana): mały udział rolnictwa (-0,57), kapitał zagraniczny (0,56), % osób z wyższym wykształceniem (0,53), udział usług rynkowych (0,53), inwestycje (0,51) i liczba lekarzy (0,51).
 
-**Bez miast prawie wszystkie korelacje słabną.** Część zależności to więc różnica między miastami a resztą. Najmniej tracą cechy gospodarcze: kapitał zagraniczny (0,47 wśród powiatów ziemskich), inwestycje (0,41) i produkcja (0,38). Saldo migracji przeciwnie zyskuje (z 0,13 do 0,25), bo wśród powiatów ziemskich najwyższe saldo i wysokie płace mają przedmieścia dużych miast.
+**Bez miast prawie wszystkie korelacje słabną.** Część zależności to więc różnica między miastami a resztą. Spośród cech najsilniej związanych z płacą najmniej tracą: kapitał zagraniczny (0,47 wśród powiatów ziemskich), inwestycje (0,41) i produkcja (0,38). Saldo migracji przeciwnie zyskuje (z 0,13 do 0,25). Naszym zdaniem to efekt przedmieść dużych miast.
 
-**Paradoks przemysłu.** Udział pracujących w przemyśle nie wiąże się z płacą: korelacja Spearmana wynosi 0,00 dla wszystkich powiatów i 0,11 dla ziemskich. Powiat kępiński ma najwyższy w Polsce udział przemysłu (47%) i drugą najniższą płacę w kraju. Sekcje przemysłowe łączą górnictwo i energetykę z przetwórstwem, w którym płace bywają niskie. Lepiej od udziału zatrudnienia działa produkcja sprzedana na mieszkańca, która mierzy wartość tego, co powiat wytwarza.
+**Kapitał zagraniczny** ma dane tylko dla 238 powiatów. Na tych samych 238 powiatach silniej wypadają m.in. rolnictwo (-0,70), usługi rynkowe (0,67) i wyższe wykształcenie (0,66), więc nie możemy powiedzieć, że kapitał jest najważniejszy.
+
+**Udział przemysłu.** Udział pracujących w przemyśle nie wiąże się z płacą: korelacja Spearmana wynosi 0,00 dla wszystkich powiatów i 0,11 dla ziemskich. Powiat kępiński ma najwyższy w Polsce udział przemysłu (47%) i drugą najniższą płacę w kraju. Być może chodzi o to, że do przemysłu zalicza się i górnictwo z energetyką, i przetwórstwo, ale w zbiorze nie ma podziału na branże i tego nie sprawdzimy. Z płacą wyraźniej wiąże się produkcja sprzedana na mieszkańca (0,38 wśród ziemskich), choć i tu są wyjątki.
 
 ![Udział przemysłu a produkcja sprzedana](figures/3_paradoks_przemyslu.png)
 
-**Geografia.** Płace w powiatach ziemskich różnią się istotnie między województwami (test Kruskala-Wallisa, p = 2·10⁻¹¹), ale nie układają się w prosty podział wschód-zachód:
+**Geografia.** Płace w powiatach ziemskich różnią się istotnie między województwami (test Kruskala-Wallisa, p = 2·10⁻¹¹). Wschód jako całość zarabia mniej: mediana 7189 zł wobec 7403 zł w reszcie kraju (test Manna-Whitneya, p < 0,001). Nie jest to jednak prosty podział:
 - najniższe mediany mają lubelskie, warmińsko-mazurskie i podkarpackie, ale tuż za nimi są małopolskie, kujawsko-pomorskie, wielkopolskie i łódzkie,
 - podlaskie i świętokrzyskie są powyżej mediany powiatów ziemskich,
 - najwyższe płace mają dolnośląskie, lubuskie, śląskie i opolskie.
 
-Wielkopolskie ma najniższe bezrobocie w kraju (mediana 3,6%), a płace w jego powiatach ziemskich należą do najniższych. To kontrprzykład dla hipotezy, że płace są niskie tam, gdzie brakuje pracy.
+Wśród powiatów ziemskich wielkopolskie ma najniższe bezrobocie (mediana 3,6%), a płace należą tam do niższych. Nie pasuje to do naszego założenia, że płace są niskie tam, gdzie brakuje pracy.
 
 ![Płace według województw](figures/3_place_wojewodztwa.png)
 
 **Współliniowość.** Kilka grup cech niesie podobną informację:
-- cechy „miejskości”: gęstość, % w miastach, lekarze, wyższe wykształcenie, firmy 50+,
+- cechy „miejskości”: gęstość, % w miastach, lekarze, wyższe wykształcenie, firmy 50+ (korelacje od 0,4 do 0,8),
 - demografia: mediana wieku i przyrost naturalny (-0,88),
 - udziały sektorów: rolnictwo i usługi rynkowe (-0,81).
 
-Współczynnik inflacji wariancji (VIF) przekracza 10 dla gęstości (12,5), rolnictwa (12,1) i usług rynkowych (11,6). Udziały sektorów sumują się do 100%, więc w modelu jeden z nich (usługi publiczne) usuwamy. Pozostałych cech nie usuwamy ręcznie: współliniowość to sytuacja, w której pomaga regularyzacja, i właśnie ją porównamy w etapie 2.
+Współczynnik inflacji wariancji (VIF) przekracza 10 dla gęstości (12,5), rolnictwa (12,1) i usług rynkowych (11,6). Udziały sektorów sumują się do 100%, więc w modelu jeden z nich (usługi publiczne) usuwamy. Pozostałych cech na razie nie usuwamy ręcznie. Przy współliniowości powinna pomóc regularyzacja, którą sprawdzimy w etapie 2.
 
 ![Korelacje między cechami](figures/3_macierz_korelacji.png)
 
 ## 5. Wnioski i hipoteza badawcza
 
-Hipotezy, które postawiliśmy przy wyborze cech, wypadły tak:
+Nasze przypuszczenia z etapu wyboru cech wypadły tak (korelacje Spearmana: wszystkie powiaty / tylko ziemskie):
 
-| Grupa | Hipoteza wstępna | Wynik |
+| Grupa | Czego się spodziewaliśmy | Co widać w danych |
 |---|---|---|
-| Struktura gospodarki | przemysł i duże firmy płacą więcej niż rolnictwo | potwierdzona dla kapitału, inwestycji i rolnictwa; **odrzucona dla udziału przemysłu** |
-| Rynek pracy | gdzie brakuje pracy, płace są niższe | słaba (bezrobocie -0,40, wśród ziemskich -0,27) |
-| Przedsiębiorczość | więcej firm to wyższe płace | umiarkowana, silnie powiązana z urbanizacją |
-| Urbanizacja | miasta płacą więcej | potwierdzona |
-| Demografia | młodsza ludność to wyższe płace | **odrzucona**: znak odwrotny (mediana wieku +0,22), bo starszą ludność mają duże miasta |
-| Kapitał ludzki | wykształcenie podnosi płace | potwierdzona (0,53, wśród ziemskich 0,39) |
-| Geografia | wschód zarabia mniej | **odrzucona w prostej formie**; województwa różnią się, ale nie według linii wschód-zachód |
+| Struktura gospodarki | przemysł i duże firmy płacą więcej niż rolnictwo | zgadza się dla rolnictwa (-0,57 / -0,43), dla firm 50+ umiarkowany związek (0,42 / 0,24), dla udziału przemysłu brak związku |
+| Rynek pracy | gdzie brakuje pracy, płace są niższe | umiarkowany związek (bezrobocie -0,40 / -0,27), wielkopolskie nie pasuje |
+| Przedsiębiorczość | więcej firm to wyższe płace | umiarkowany związek (0,44 / 0,31), częściowo przez miasta |
+| Urbanizacja | miasta płacą więcej | zgadza się (mediana wyższa o 857 zł), ale zakresy się nakładają |
+| Demografia | młodsza ludność to wyższe płace | wyszło odwrotnie (mediana wieku 0,22 / 0,15) |
+| Kapitał ludzki | więcej osób z wyższym wykształceniem to wyższe płace | zgadza się (0,53 / 0,39) |
+| Geografia | wschód zarabia mniej | zgadza się częściowo (mediana niższa o ok. 210 zł), podlaskie i świętokrzyskie odstają |
 
-**Hipoteza badawcza:**
+**Hipoteza badawcza.** Bierzemy pięć cech o najsilniejszej korelacji z płacą i udział przemysłu. Lekarzy pomijamy: wśród powiatów ziemskich wypadają słabiej niż inwestycje (0,33 wobec 0,41) i są mocno skorelowani z wykształceniem (0,78).
 
-> Przeciętne wynagrodzenie w powiecie zależy przede wszystkim od tego, ile kapitału i jakiej wartości produkcji ma lokalna gospodarka, a nie od tego, ile osób pracuje w przemyśle. Wynagrodzenie rośnie wraz z kapitałem zagranicznym, nakładami inwestycyjnymi i produkcją sprzedaną na mieszkańca oraz z udziałem usług rynkowych i osób z wyższym wykształceniem, a maleje wraz z udziałem rolnictwa. Te zależności utrzymują się także po uwzględnieniu tego, czy powiat jest miastem, i województwa.
+> Przeciętne wynagrodzenie jest wyższe tam, gdzie mniej osób pracuje w rolnictwie, a więcej w usługach rynkowych. Rośnie też wraz z udziałem osób z wyższym wykształceniem oraz z inwestycjami i kapitałem zagranicznym na mieszkańca. Sam udział pracujących w przemyśle nie ma większego znaczenia.
 
-W etapie 2 sprawdzimy ją modelem regresji z regularyzacją przez cztery tezy:
-1. Kapitał zagraniczny, inwestycje, produkcja, usługi rynkowe i wykształcenie dostaną dodatnie współczynniki, a rolnictwo ujemny. Lasso zostawi te cechy w modelu.
-2. Te współczynniki pozostaną niezerowe, gdy w modelu jest flaga miasta na prawach powiatu i województwo.
-3. Udział przemysłu dostanie współczynnik bliski zera albo zostanie usunięty przez Lasso.
-4. Największe błędy predykcji będą w powiatach zdominowanych przez jeden zakład, bo żadna z naszych cech nie opisuje pojedynczego dużego pracodawcy.
+Spodziewamy się, że te zależności utrzymają się po uwzględnieniu województwa i tego, czy powiat jest miastem. Hipotezę uznamy za potwierdzoną w etapie 2, jeśli:
+1. Usługi rynkowe, wykształcenie, inwestycje i kapitał zagraniczny dostaną współczynniki dodatnie, a rolnictwo ujemny.
+2. Po dodaniu flagi miasta i województwa te znaki się nie zmienią, a Lasso nie wyzeruje tych cech.
+3. Po standaryzacji współczynnik przy udziale przemysłu będzie co do modułu mniejszy niż przy każdej z tych pięciu cech.
 
 **Ograniczenia.**
 - Mamy przekrój jednego roku, więc pokazujemy współwystępowanie, a nie przyczynowość.
 - Zmienna objaśniana pomija firmy do 9 pracujących.
-- Płaca jest liczona według miejsca pracy, a większość cech według miejsca zamieszkania. To zniekształca obraz przedmieść.
+- Zakładamy, że płaca opisuje miejsce pracy, a część cech, np. wykształcenie, dotyczy mieszkańców.
 - Wykształcenie pochodzi ze spisu z 2021 roku, pozostałe cechy z 2024.
 - Braki danych nie są losowe, a uzupełnienie medianą jest kompromisem.

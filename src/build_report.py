@@ -5,7 +5,9 @@ import re, subprocess, sys
 from pathlib import Path
 import markdown
 
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME_PATHS = ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+                r"C:\Program Files\Google\Chrome\Application\chrome.exe"]
+CHROME = next(p for p in CHROME_PATHS if Path(p).exists())
 CSS = """
 @page { size: A4; margin: 18mm 16mm; }
 body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 10.5pt;
