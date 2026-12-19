@@ -49,7 +49,8 @@
 
 ## Hipoteza i etap 2 (4)
 - **Skąd hipoteza?** Z pięciu cech o najsilniejszej korelacji z płacą w 3.1. Do tego udział przemysłu, który nas zaskoczył.
-- **Dlaczego nie ma w niej lekarzy?** Wśród powiatów ziemskich ich korelacja spada mocniej niż inwestycji czy kapitału (do 0,33, a tamte do 0,41 i 0,47). Z tego samego powodu pomijamy gęstość (0,20).
+- **Dlaczego nie ma w niej lekarzy?** Wśród powiatów ziemskich ich korelacja (0,33) jest słabsza niż każdej z pięciu wybranych cech (co najmniej 0,37). Tak samo gęstość (0,20).
+- **A produkcja sprzedana?** Wśród ziemskich ma 0,38, ale dla wszystkich powiatów wypada słabiej (0,43).
 - **Kiedy uznacie ją za potwierdzoną?** Gdy znaki współczynników będą zgodne z hipotezą, nie zmienią się po dodaniu miasta i województwa, a Lasso nie wyzeruje tych cech.
 - **Czym różnią się Ridge i Lasso?** Obie karzą duże współczynniki. Ridge je zmniejsza, a Lasso część z nich zeruje.
 - **Po co standaryzacja?** Kara zależy od wielkości współczynnika, a ta od jednostki cechy.

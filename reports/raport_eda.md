@@ -136,13 +136,13 @@ Nasze przypuszczenia z etapu wyboru cech wypadły tak (korelacje Spearmana: wszy
 |---|---|---|
 | Struktura gospodarki | przemysł i duże firmy płacą więcej niż rolnictwo | zgadza się dla rolnictwa (-0,57 / -0,43), dla firm 50+ umiarkowany związek (0,42 / 0,24), dla udziału przemysłu brak związku |
 | Rynek pracy | gdzie brakuje pracy, płace są niższe | umiarkowany związek (bezrobocie -0,40 / -0,27), wielkopolskie nie pasuje |
-| Przedsiębiorczość | więcej firm to wyższe płace | umiarkowany związek (0,44 / 0,31), częściowo przez miasta |
+| Przedsiębiorczość | więcej firm to wyższe płace | umiarkowany związek (0,44 / 0,31) |
 | Urbanizacja | miasta płacą więcej | zgadza się (mediana wyższa o 857 zł), ale zakresy się nakładają |
 | Demografia | młodsza ludność to wyższe płace | wyszło odwrotnie (mediana wieku 0,22 / 0,15) |
 | Kapitał ludzki | więcej osób z wyższym wykształceniem to wyższe płace | zgadza się (0,53 / 0,39) |
 | Geografia | wschód zarabia mniej | zgadza się częściowo (mediana niższa o ok. 210 zł), podlaskie i świętokrzyskie odstają |
 
-**Hipoteza badawcza.** Bierzemy pięć cech o najsilniejszej korelacji z płacą i udział przemysłu. Lekarzy i gęstość zaludnienia pomijamy, bo wśród powiatów ziemskich ich korelacje spadają mocniej, do 0,33 i 0,20.
+**Hipoteza badawcza.** Bierzemy pięć cech o najsilniejszej korelacji z płacą i udział przemysłu. Lekarzy i gęstość zaludnienia pomijamy, bo wśród powiatów ziemskich ich korelacje (0,33 i 0,20) są słabsze niż każdej z pięciu wybranych cech (co najmniej 0,37).
 
 > Przeciętne wynagrodzenie jest wyższe tam, gdzie mniej osób pracuje w rolnictwie, a więcej w usługach rynkowych. Rośnie też wraz z udziałem osób z wyższym wykształceniem oraz z inwestycjami i kapitałem zagranicznym na mieszkańca. Sam udział pracujących w przemyśle nie ma większego znaczenia.
 

@@ -62,7 +62,7 @@ Co wychodzi najczęściej:
 - **Decyzja bez powodu:** dlaczego te cechy, te progi, ten podział.
 - **Kryterium stosowane wybiórczo:** powód odrzucenia jednej cechy pasuje też do innej, która została.
 
-Poprawki po audycie też bywają źródłem błędów, zwłaszcza dopisane uzasadnienia. Nowe zdania sprawdź na danych. Jeśli audyt miał uwagi WAŻNE, powtórz go na nowym subagencie. Kończysz, gdy zostają same DROBNE.
+Poprawki po audycie też bywają źródłem błędów, zwłaszcza dopisane uzasadnienia. Nowe zdania sprawdź na danych. Jeśli audyt miał uwagi WAŻNE, powtórz go na nowym subagencie, najwyżej dwa razy. Każda runda coś znajdzie, więc potem popraw resztę, sprawdź zmienione zdania na danych i powiedz użytkownikowi, że nowej wersji nikt już nie audytował.
 
 ## Krok 5. Domknięcie
 
